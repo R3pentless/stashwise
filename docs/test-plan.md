@@ -36,12 +36,12 @@ Dedicated vanilla-like server (mod only on the client):
 | 12 | R sorts a chest on the server | ✅ |
 | 13 | Y and Z do nothing harmful; a message explains singleplayer/LAN only; global search button greyed out | ✅ |
 
-NeoForge: the client starts, the mod and its mixins load, no errors in the log 🟡. The in-world scenarios above were
-**not** run on NeoForge: the logic is shared, only the event and storage adapters differ. ⬜ Run them by hand.
+NeoForge (`:neoforge:runClientTest`, real game, own test driver in `neoforge/src/clientTest`): scenarios 1-10 above
+in a singleplayer world, plus a real mouse click into the search field and Esc taking focus away ✅. Dedicated-server
+scenarios run on Fabric only; the in-container code path is the same on both loaders.
 
 ## Manual checklist (before publishing, both loaders)
 
-- ⬜ NeoForge: scenarios 1-10 by hand (`./gradlew :neoforge:runClient`).
 - ⬜ Shulker box, barrel, ender chest, trapped chest, hopper/dispenser screens (no buttons expected on hopper/dispenser).
 - ⬜ Creative inventory: no buttons, no crash.
 - ⬜ GUI scale 1-4 and window sizes down to 854×480: search box falls back left / right / title bar.

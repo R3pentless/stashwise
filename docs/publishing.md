@@ -1,6 +1,6 @@
 # Publishing checklist (Modrinth)
 
-1. ⬜ Finish the manual checklist in [test-plan.md](test-plan.md), at least the NeoForge in-world part.
+1. ⬜ Run both client tests (`:fabric:runClientGameTest`, `:neoforge:runClientTest`) and the manual checklist in [test-plan.md](test-plan.md).
 2. ⬜ `./gradlew clean build`; jars in `fabric/build/libs` and `neoforge/build/libs` (do not upload `-sources` jars).
 3. ⬜ Create the project: name **Stashwise**, slug `stashwise`, summary from [modrinth-en.md](modrinth-en.md), licence MIT,
    client side *required*, server side *unsupported*.

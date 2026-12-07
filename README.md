@@ -76,6 +76,9 @@ Requires JDK 25 (the Gradle toolchain downloads one if missing).
   Xvfb :77 -screen 0 1920x1080x24 +extension GLX +render &
   DISPLAY=:77 SDL_VIDEO_FORCE_EGL=1 ./gradlew :fabric:runClientGameTest
   ```
+* The same scenarios on NeoForge (`neoforge/src/clientTest`, a dev-only mod that drives the game itself):
+  `./gradlew :neoforge:runClientTest` (headless: same `DISPLAY`/`SDL_VIDEO_FORCE_EGL` as above). Screenshots go to
+  `neoforge/build/run/clientTest/screenshots/`.
 * Manual test plan: [docs/test-plan.md](docs/test-plan.md).
 
 ## Art

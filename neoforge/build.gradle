@@ -3,12 +3,27 @@ plugins {
     id 'net.neoforged.moddev'
 }
 
+sourceSets {
+    clientTest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
 neoForge {
     version = neoforge_version
     // Automatically enable neoforge AccessTransformers if the file exists
     def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
     if (at.exists()) {
         accessTransformers.from(at.absolutePath)
+    }
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+        stashwise_clienttest {
+            sourceSet sourceSets.clientTest
+        }
     }
     runs {
         configureEach {
@@ -18,6 +33,14 @@ neoForge {
         client {
             client()
             gameDirectory = this.mkdir(this.file('runs/client'))
+            loadedMods = [mods."${mod_id}"]
+        }
+        // Automatyczny test w swiecie (odpowiednik :fabric:runClientGameTest): ./gradlew :neoforge:runClientTest
+        clientTest {
+            client()
+            sourceSet = sourceSets.clientTest
+            gameDirectory = this.mkdir(this.file('build/run/clientTest'))
+            loadedMods = [mods."${mod_id}", mods.stashwise_clienttest]
         }
         data {
             clientData()
@@ -32,14 +55,10 @@ neoForge {
             gameDirectory = this.mkdir(this.file('runs/server'))
         }
     }
-    mods {
-        "${mod_id}" {
-            sourceSet sourceSets.main
-        }
-    }
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
+neoForge.addModdingDependenciesTo(sourceSets.clientTest)
 
 // Implement mcgradleconventions loader attribute
 def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)

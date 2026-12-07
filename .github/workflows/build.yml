@@ -43,8 +43,11 @@ jobs:
         run: |
           Xvfb :77 -screen 0 1920x1080x24 +extension GLX +render -nolisten tcp &
           DISPLAY=:77 SDL_VIDEO_FORCE_EGL=1 ./gradlew :fabric:runClientGameTest --stacktrace
+          DISPLAY=:77 SDL_VIDEO_FORCE_EGL=1 ./gradlew :neoforge:runClientTest --stacktrace
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: client-test-screenshots
-          path: fabric/build/run/clientGameTest/screenshots/
+          path: |
+            fabric/build/run/clientGameTest/screenshots/
+            neoforge/build/run/clientTest/screenshots/
