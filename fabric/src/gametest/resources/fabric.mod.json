@@ -1,0 +1,15 @@
+{
+    "schemaVersion": 1,
+    "id": "stashwise-gametest",
+    "version": "1.0.0",
+    "name": "Stashwise client game tests",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-client-gametest": [
+            "io.github.r3pentless.stashwise.gametest.StashwiseClientGameTest"
+        ]
+    },
+    "depends": {
+        "stashwise": "*"
+    }
+}

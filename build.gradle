@@ -1,0 +1,5 @@
+plugins {
+    // Wersje wtyczek: gradle.properties (loom_version, moddev_version)
+    id 'net.fabricmc.fabric-loom' apply false
+    id 'net.neoforged.moddev' apply false
+}
