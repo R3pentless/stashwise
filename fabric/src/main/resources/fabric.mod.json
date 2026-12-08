@@ -1,0 +1,38 @@
+{
+    "schemaVersion": 1,
+    "id": "${mod_id}",
+    "version": "${version}",
+    "name": "${mod_name}",
+    "description": "${description}",
+    "authors": [
+        "${mod_author}"
+    ],
+    "contact": {
+        "homepage": "https://modrinth.com/mod/stashwise",
+        "sources": "https://github.com/r3pentless/stashwise",
+        "issues": "https://github.com/r3pentless/stashwise/issues"
+    },
+    "license": "${license}",
+    "icon": "assets/stashwise/icon.png",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            "io.github.r3pentless.stashwise.fabric.StashwiseFabric"
+        ],
+        "modmenu": [
+            "io.github.r3pentless.stashwise.fabric.ModMenuIntegration"
+        ]
+    },
+    "mixins": [
+        "${mod_id}.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=${fabric_loader_version}",
+        "fabric-api": "*",
+        "minecraft": "~${minecraft_version}",
+        "java": ">=${java_version}"
+    },
+    "suggests": {
+        "modmenu": "*"
+    }
+}
